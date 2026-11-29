@@ -128,35 +128,69 @@
               <h3>Susisiekite</h3>
               <p>Užpildykite žemiau esančią formą ir aš su jumis susisieksiu kaip įmanoma greičiau.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              <form id="contactForm" novalidate>
                 <div class="row gy-4">
 
                   <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Jūsų vardas" required="">
+                    <label for="vardas" class="form-label">Vardas *</label>
+                    <input type="text" id="vardas" name="vardas" class="form-control" placeholder="Jūsų vardas" required>
+                    <div class="invalid-feedback" id="vardasError"></div>
                   </div>
 
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Jūsų el. paštas" required="">
+                  <div class="col-md-6">
+                    <label for="pavarde" class="form-label">Pavardė *</label>
+                    <input type="text" id="pavarde" name="pavarde" class="form-control" placeholder="Jūsų pavardė" required>
+                    <div class="invalid-feedback" id="pavardeError"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="elPastas" class="form-label">El. paštas *</label>
+                    <input type="email" id="elPastas" name="elPastas" class="form-control" placeholder="vardas@pavyzdys.lt" required>
+                    <div class="invalid-feedback" id="elPastasError"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="telefonas" class="form-label">Telefono numeris *</label>
+                    <input type="text" id="telefonas" name="telefonas" class="form-control" placeholder="+370 6xx xxxxx" required>
+                    <div class="invalid-feedback" id="telefonasError"></div>
                   </div>
 
                   <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Tema" required="">
+                    <label for="adresas" class="form-label">Adresas *</label>
+                    <input type="text" id="adresas" name="adresas" class="form-control" placeholder="Miestas, gatvė" required>
+                    <div class="invalid-feedback" id="adresasError"></div>
                   </div>
 
-                  <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Žinutė" required=""></textarea>
+                  <!-- 3 vertinimo klausimai (1-10) -->
+                  <div class="col-md-4">
+                    <label for="klausimas1" class="form-label">Svetainės dizainas (1–10) *</label>
+                    <input type="number" id="klausimas1" name="klausimas1" class="form-control" min="1" max="10" placeholder="1–10" required>
+                    <div class="invalid-feedback" id="klausimas1Error"></div>
                   </div>
 
-                  <div class="col-12 text-center">
-                    <div class="loading">Kraunama</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Jūsų žinutė gauta.</div>
+                  <div class="col-md-4">
+                    <label for="klausimas2" class="form-label">Informacijos aiškumas (1–10) *</label>
+                    <input type="number" id="klausimas2" name="klausimas2" class="form-control" min="1" max="10" placeholder="1–10" required>
+                    <div class="invalid-feedback" id="klausimas2Error"></div>
+                  </div>
 
-                    <button type="submit" class="btn">Siųsti žinutę</button>
+                  <div class="col-md-4">
+                    <label for="klausimas3" class="form-label">Bendras įspūdis (1–10) *</label>
+                    <input type="number" id="klausimas3" name="klausimas3" class="form-control" min="1" max="10" placeholder="1–10" required>
+                    <div class="invalid-feedback" id="klausimas3Error"></div>
+                  </div>
+
+                  <!-- Mygtukai -->
+                  <div class="col-12 text-center d-flex justify-content-center gap-3">
+                    <button type="submit" id="submitBtn" class="btn btn-primary" disabled>Siųsti</button>
+                    <button type="button" id="resetBtn" class="btn btn-secondary">Išvalyti</button>
                   </div>
 
                 </div>
               </form>
+
+              <!-- Vieta rezultatams atvaizduoti -->
+              <div id="formResult" class="mt-4 p-3 border rounded" style="display: none;"></div>
 
             </div>
           </div>
@@ -212,6 +246,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
